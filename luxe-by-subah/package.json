@@ -1,0 +1,14 @@
+{
+  "name": "luxe-by-subah",
+  "version": "1.0.0",
+  "description": "LUXE by Subah E-Commerce Website with Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0"
+  }
+}

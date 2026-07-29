@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন প্যানেল | LUXE by Subah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Login Screen -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center px-4">
+        <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md border border-gray-200">
+            <div class="text-center mb-6">
+                <div class="bg-rose-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-lock text-2xl text-rose-600"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">LUXE Admin</h1>
+                <p class="text-xs text-gray-500 mt-1">ইউজারনেম `sabbirsubah` এবং পাসওয়ার্ড `220173` দিন</p>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ইউজারনেম</label>
+                    <input type="text" id="username" required class="w-full border border-gray-300 rounded-xl p-3 mt-1 focus:outline-none focus:border-rose-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">পাসওয়ার্ড</label>
+                    <input type="password" id="password" required class="w-full border border-gray-300 rounded-xl p-3 mt-1 focus:outline-none focus:border-rose-600">
+                </div>
+                <button type="submit" class="w-full bg-gray-900 text-white font-bold py-3 rounded-xl hover:bg-rose-600 transition shadow-md">লগইন করুন</button>
+                <p id="loginError" class="text-rose-600 text-xs text-center mt-2 hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardSection" class="hidden container mx-auto px-4 py-8 max-w-5xl">
+        <div class="flex justify-between items-center bg-white p-5 rounded-2xl shadow-sm mb-6 border border-gray-200">
+            <div>
+                <h1 class="text-xl font-bold text-gray-800">LUXE by Subah - কন্ট্রোল প্যানেল</h1>
+                <p class="text-xs text-gray-500">কোড ছাড়াই আপনার ওয়েবসাইটের পণ্য নিয়ন্ত্রণ করুন</p>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="/" target="_blank" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">সাইট দেখুন</a>
+                <button onclick="logout()" class="bg-rose-50 text-rose-600 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-rose-100 transition">লগআউট</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Add Product Box -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-200">
+                <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center"><i class="fa-solid fa-plus-circle text-rose-600 mr-2"></i> নতুন প্রোডাক্ট যোগ করুন</h2>
+                <form id="productForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">প্রোডাক্টের নাম</label>
+                        <input type="text" id="title" required placeholder="যেমন: প্রিমিয়াম পারফিউম" class="w-full border border-gray-300 rounded-xl p-2.5 mt-1 focus:outline-none focus:border-rose-600">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">বর্তমান দাম (টাকা)</label>
+                            <input type="number" id="price" required class="w-full border border-gray-300 rounded-xl p-2.5 mt-1 focus:outline-none focus:border-rose-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">আগের দাম (ছাড় দেখানোর জন্য)</label>
+                            <input type="number" id="oldPrice" placeholder="ঐচ্ছিক" class="w-full border border-gray-300 rounded-xl p-2.5 mt-1 focus:outline-none focus:border-rose-600">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">ক্যাটাগরি</label>
+                        <input type="text" id="category" placeholder="যেমন: Lifestyle" class="w-full border border-gray-300 rounded-xl p-2.5 mt-1 focus:outline-none focus:border-rose-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">ছবির লিংক (Image URL)</label>
+                        <input type="text" id="image" placeholder="ছবির সরাসরি লিংক দিন" class="w-full border border-gray-300 rounded-xl p-2.5 mt-1 focus:outline-none focus:border-rose-600">
+                    </div>
+                    <button type="submit" class="w-full bg-rose-600 text-white font-bold py-3 rounded-xl hover:bg-rose-700 transition shadow-md">এক ক্লিকে পাবলিশ করুন</button>
+                </form>
+            </div>
+
+            <!-- Manage Products Box -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-200">
+                <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center"><i class="fa-solid fa-boxes-stacked text-rose-600 mr-2"></i> প্রোডাক্ট লিস্ট ও ডিলিট</h2>
+                <div id="adminProductList" class="space-y-3 max-h-[420px] overflow-y-auto pr-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (sessionStorage.getItem('isAdminLoggedIn') === 'true') {
+            showDashboard();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorText = document.getElementById('loginError');
+
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                sessionStorage.setItem('isAdminLoggedIn', 'true');
+                showDashboard();
+            } else {
+                errorText.textContent = data.message;
+                errorText.classList.remove('hidden');
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            loadAdminProducts();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            location.reload();
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const productData = {
+                title: document.getElementById('title').value,
+                price: document.getElementById('price').value,
+                oldPrice: document.getElementById('oldPrice').value,
+                category: document.getElementById('category').value,
+                image: document.getElementById('image').value || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'
+            };
+
+            const response = await fetch('/api/products', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(productData)
+            });
+
+            if(response.ok) {
+                alert('প্রোডাক্ট সফলভাবে যুক্ত হয়েছে!');
+                document.getElementById('productForm').reset();
+                loadAdminProducts();
+            } else {
+                alert('সমস্যা হয়েছে।');
+            }
+        });
+
+        async function loadAdminProducts() {
+            const res = await fetch('/api/products');
+            const products = await res.json();
+            const listDiv = document.getElementById('adminProductList');
+            listDiv.innerHTML = '';
+
+            if (products.length === 0) {
+                listDiv.innerHTML = '<p class="text-sm text-gray-400 text-center py-6">কোনো প্রোডাক্ট পাওয়া যায়নি। নতুন প্রোডাক্ট যোগ করুন।</p>';
+                return;
+            }
+
+            products.forEach(p => {
+                listDiv.innerHTML += `
+                    <div class="flex items-center justify-between border border-gray-100 p-3 rounded-xl bg-gray-50">
+                        <div class="flex items-center space-x-3">
+                            <img src="${p.image}" class="w-12 h-12 object-cover rounded-lg shadow-sm">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800 line-clamp-1">${p.title}</p>
+                                <p class="text-xs text-rose-600 font-bold">৳${p.price} ${p.oldPrice ? `<span class='text-gray-400 line-through font-normal'>৳${p.oldPrice}</span>` : ''}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteProduct('${p._id}')" class="bg-rose-50 text-rose-600 p-2.5 rounded-xl hover:bg-rose-600 hover:text-white transition text-xs shadow-sm">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('আপনি কি নিশ্চিত এই প্রোডাক্টটি ডিলিট করতে চান?')) {
+                const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    loadAdminProducts();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
